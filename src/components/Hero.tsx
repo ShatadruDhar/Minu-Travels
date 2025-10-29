@@ -1,11 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Phone, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-travel.jpg";
 
 const Hero = () => {
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <section className="relative min-h-[600px] md:min-h-[700px] flex items-center justify-center overflow-hidden">
@@ -34,22 +32,25 @@ const Hero = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
-            <Button 
-              size="lg" 
-              onClick={scrollToContact}
-              className="bg-accent hover:bg-accent/90 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all"
-            >
-              <Phone className="mr-2 h-5 w-5" />
-              Book Now
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline"
-              className="bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-primary font-semibold px-8 py-6 text-lg"
-            >
-              <MessageCircle className="mr-2 h-5 w-5" />
-              Chat with AI
-            </Button>
+            <Link to="/contact">
+              <Button 
+                size="lg" 
+                className="bg-accent hover:bg-accent/90 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all"
+              >
+                <Phone className="mr-2 h-5 w-5" />
+                Book Now
+              </Button>
+            </Link>
+            <Link to="/chat">
+              <Button 
+                size="lg" 
+                variant="outline"
+                className="bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-primary font-semibold px-8 py-6 text-lg"
+              >
+                <MessageCircle className="mr-2 h-5 w-5" />
+                Chat with AI
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

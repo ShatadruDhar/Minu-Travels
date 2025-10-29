@@ -1,4 +1,5 @@
 import { Facebook, Phone, Mail, MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -27,9 +28,10 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2 text-primary-foreground/80">
-              <li><a href="#services" className="hover:text-accent transition-colors">Services</a></li>
-              <li><a href="#about" className="hover:text-accent transition-colors">About Us</a></li>
-              <li><a href="#contact" className="hover:text-accent transition-colors">Contact</a></li>
+              <li><Link to="/services" className="hover:text-accent transition-colors">Services</Link></li>
+              <li><Link to="/" className="hover:text-accent transition-colors">About Us</Link></li>
+              <li><Link to="/contact" className="hover:text-accent transition-colors">Contact</Link></li>
+              <li><Link to="/chat" className="hover:text-accent transition-colors">Chat with AI</Link></li>
             </ul>
           </div>
           

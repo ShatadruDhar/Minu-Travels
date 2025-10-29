@@ -1,5 +1,6 @@
 import { Facebook, Phone, Mail, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
+import Logo from "@/components/Logo";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -9,7 +10,9 @@ const Footer = () => {
       <div className="container px-4 mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
-            <h3 className="text-2xl font-bold mb-4">Minu Travels</h3>
+            <div className="mb-4">
+              <Logo showText={false} />
+            </div>
             <p className="text-primary-foreground/80 mb-4">
               Your trusted travel partner for over 35 years. Making journeys memorable across India.
             </p>

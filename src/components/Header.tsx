@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import Logo from "@/components/Logo";
 import { Menu, X } from "lucide-react";
 
 const Header = () => {
@@ -19,11 +20,9 @@ const Header = () => {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <nav className="container flex h-16 items-center px-4 mx-auto">
-        <Link to="/" className="mr-8 flex items-center space-x-2">
-          <span className="text-xl md:text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            Minu Travels
-          </span>
-        </Link>
+        <div className="mr-8">
+          <Logo showText={false} />
+        </div>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex flex-1 items-center justify-between">

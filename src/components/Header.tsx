@@ -11,7 +11,7 @@ const Header = () => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
-    { name: "Get in Touch", path: "/contact" },
+    { name: "Book Now", path: "/contact" },
     { name: "Chat with AI", path: "/chat" }
   ];
 
@@ -19,13 +19,13 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <nav className="container flex h-16 items-center px-4 mx-auto">
-        <div className="mr-8">
+      <nav className="container h-16 px-4 mx-auto flex items-center md:grid md:grid-cols-3">
+        <div className="mr-8 md:mr-0 md:justify-self-start">
           <Logo showText={false} />
         </div>
 
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex flex-1 items-center justify-between">
+        {/* Desktop Navigation (center column) */}
+        <div className="hidden md:flex items-center justify-center">
           <div className="flex gap-6">
             {navLinks.map((link) => (
               <Link
@@ -41,11 +41,12 @@ const Header = () => {
               </Link>
             ))}
           </div>
-          
+        </div>
+
+        {/* Desktop CTA (right column) */}
+        <div className="hidden md:flex items-center justify-end">
           <Link to="/contact">
-            <Button className="bg-accent hover:bg-accent/90 text-white">
-              Book Now
-            </Button>
+            <Button className="bg-accent hover:bg-accent/90 text-white">Book Now</Button>
           </Link>
         </div>
 

@@ -11,12 +11,12 @@ const Hero = () => {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/70 to-black/50" />
       </div>
       
       <div className="container relative z-10 px-4 py-20 mx-auto text-center text-white">
         <div className="max-w-4xl mx-auto space-y-6 animate-fade-in">
-          <div className="inline-block px-4 py-2 mb-4 text-sm font-semibold rounded-full bg-accent/90 text-white">
+          <div className="inline-block px-4 py-2 mb-4 text-sm font-semibold rounded-full bg-transparent text-white border border-white/40">
             35+ Years of Trusted Service
           </div>
           
@@ -31,27 +31,7 @@ const Hero = () => {
             From car rentals to bus services, we've been making journeys memorable since 1989.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
-            <Link to="/contact">
-              <Button 
-                size="lg" 
-                className="bg-accent hover:bg-accent/90 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all"
-              >
-                <Phone className="mr-2 h-5 w-5" />
-                Book Now
-              </Button>
-            </Link>
-            <Link to="/chat">
-              <Button 
-                size="lg" 
-                variant="outline"
-                className="bg-white/10 backdrop-blur-sm border-2 border-white text-white hover:bg-white hover:text-primary font-semibold px-8 py-6 text-lg"
-              >
-                <MessageCircle className="mr-2 h-5 w-5" />
-                Chat with AI
-              </Button>
-            </Link>
-          </div>
+          {/* CTA buttons removed as requested */}
         </div>
       </div>
       

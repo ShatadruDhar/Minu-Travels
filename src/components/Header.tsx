@@ -11,7 +11,6 @@ const Header = () => {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Services", path: "/services" },
-    { name: "Book Now", path: "/contact" },
     { name: "Chat with AI", path: "/chat" }
   ];
 
@@ -26,27 +25,53 @@ const Header = () => {
 
         {/* Desktop Navigation (center column) */}
         <div className="hidden md:flex items-center justify-center">
-          <div className="flex gap-6">
-            {navLinks.map((link) => (
+          <div className="flex gap-8 justify-between w-full max-w-xl">
+            <Link
+              to="/"
+              className={`text-sm font-medium transition-colors hover:text-primary ${
+                isActive("/") ? "text-primary" : "text-muted-foreground"
+              }`}
+            >
+              Home
+            </Link>
+
+            {/* Services Dropdown */}
+            <div className="relative group">
               <Link
-                key={link.path}
-                to={link.path}
+                to="/services"
                 className={`text-sm font-medium transition-colors hover:text-primary ${
-                  isActive(link.path)
+                  location.pathname.startsWith("/services")
                     ? "text-primary"
                     : "text-muted-foreground"
                 }`}
               >
-                {link.name}
+                Services
               </Link>
-            ))}
+              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-1/2 -translate-x-1/2 mt-3 w-56 rounded-lg border border-border bg-popover shadow-lg p-2">
+                <div className="flex flex-col">
+                  <Link to="/services/car-rental" className="px-3 py-2 rounded-md hover:bg-accent/10">Car Rental</Link>
+                  <Link to="/services/bus-services" className="px-3 py-2 rounded-md hover:bg-accent/10">Bus Services</Link>
+                  <Link to="/services/tempo-traveller" className="px-3 py-2 rounded-md hover:bg-accent/10">Tempo Traveller</Link>
+                  <Link to="/services/tour-packages" className="px-3 py-2 rounded-md hover:bg-accent/10">Tour Packages</Link>
+                </div>
+              </div>
+            </div>
+
+            <Link
+              to="/chat"
+              className={`text-sm font-medium transition-colors hover:text-primary ${
+                isActive("/chat") ? "text-primary" : "text-muted-foreground"
+              }`}
+            >
+              Chat with AI
+            </Link>
           </div>
         </div>
 
         {/* Desktop CTA (right column) */}
         <div className="hidden md:flex items-center justify-end">
           <Link to="/contact">
-            <Button className="bg-accent hover:bg-accent/90 text-white">Book Now</Button>
+            <Button className="bg-transparent border border-white text-white hover:bg-white/10">Book Now</Button>
           </Link>
         </div>
 
@@ -82,7 +107,7 @@ const Header = () => {
               </Link>
             ))}
             <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
-              <Button className="w-full bg-accent hover:bg-accent/90 text-white">
+              <Button className="w-full bg-transparent border border-white text-white hover:bg-white/10">
                 Book Now
               </Button>
             </Link>

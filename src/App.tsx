@@ -8,6 +8,10 @@ import Services from "./pages/Services";
 import Contact from "./pages/Contact";
 import ChatAI from "./pages/ChatAI";
 import NotFound from "./pages/NotFound";
+import CarRental from "./pages/services/CarRental";
+import BusServices from "./pages/services/BusServices";
+import TempoTraveller from "./pages/services/TempoTraveller";
+import TourPackages from "./pages/services/TourPackages";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +24,10 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/car-rental" element={<CarRental />} />
+          <Route path="/services/bus-services" element={<BusServices />} />
+          <Route path="/services/tempo-traveller" element={<TempoTraveller />} />
+          <Route path="/services/tour-packages" element={<TourPackages />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/chat" element={<ChatAI />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
